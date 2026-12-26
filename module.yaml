@@ -31,7 +31,7 @@ notests *default:
 
   deps:
     - vostok.commons.environment/src
-    - vostok.commons.collections/src
+    - vostok.commons.collections/src@setunsafe-shared
     - vostok.commons.helpers/src
     - vostok.commons.time/src
     - vostok.commons.threading/src
