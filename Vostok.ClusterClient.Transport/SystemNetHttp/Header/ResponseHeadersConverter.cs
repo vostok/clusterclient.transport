@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using Vostok.Clusterclient.Core.Model;
@@ -10,7 +9,7 @@ namespace Vostok.Clusterclient.Transport.SystemNetHttp.Header
     {
         public static Headers Convert(HttpResponseMessage responseMessage)
         {
-            var headers = Headers.Empty;
+            Headers.Builder headers = null;
 
             if (responseMessage?.Headers != null)
                 headers = Add(headers, responseMessage.Headers);
@@ -18,18 +17,21 @@ namespace Vostok.Clusterclient.Transport.SystemNetHttp.Header
             if (responseMessage?.Content?.Headers != null)
                 headers = Add(headers, responseMessage.Content.Headers);
 
-            return headers;
+            return headers?.Build() ?? Headers.Empty;
         }
 
         public static Headers Convert(HttpResponseHeaders responseHeaders)
         {
-            return responseHeaders == null ? Headers.Empty : Add(Headers.Empty, responseHeaders);;
+            return responseHeaders == null ? Headers.Empty : Add(null, responseHeaders)?.Build() ?? Headers.Empty;
         }
 
-        private static Headers Add(Headers headers, HttpHeaders responseHeaders)
+        private static Headers.Builder Add(Headers.Builder headers, HttpHeaders responseHeaders)
         {
             foreach (var pair in responseHeaders)
-                headers = headers.Set(pair.Key, FlattenValue(pair.Value));
+            {
+                headers ??= new Headers.Builder();
+                headers.Set(pair.Key, FlattenValue(pair.Value));
+            }
             return headers;
         }
 
