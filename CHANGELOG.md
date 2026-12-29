@@ -1,3 +1,7 @@
+## 0.1.43 (29.12.2026):
+
+Use new Headers.Builder while building response headers to safe on excess immutable object allocations.
+
 ## 0.1.42 (27.05.2026):
 
 Add trailing headers support and fix a bug with authorization header clearing upon following redirects.
